@@ -1,0 +1,1 @@
+console.log('Rezeh Merchant Portal loaded');
