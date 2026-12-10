@@ -1,0 +1,25 @@
+name: Validate merchant portal
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, "completion/**"]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: node --check assets/js/app.js
+      - name: Check required pages and assets
+        run: |
+          test -s index.html
+          test -s orders.html
+          test -s products.html
+          test -s account-statement.html
+          test -s assets/css/style.css
